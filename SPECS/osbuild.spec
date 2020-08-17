@@ -9,13 +9,14 @@ Version:        18
 %global         pkgdir %{_prefix}/lib/%{pypi_name}
 
 Name:           %{pypi_name}
-Release:        2%{?dist}
+Release:        3%{?dist}
 License:        ASL 2.0
 
 URL:            %{forgeurl}
 
 Source0:        %{forgesource}
 Patch0:         no-floats-in-sources.patch
+Patch1:         selinux-allow-nnp-and-nosuid-transitions.patch
 BuildArch:      noarch
 Summary:        A build system for OS images
 
@@ -81,6 +82,7 @@ containers it uses to build OS artifacts.
 %prep
 %forgesetup
 %patch0 -p1
+%patch1 -p1
 
 %build
 %py3_build
@@ -174,6 +176,10 @@ fi
 
 
 %changelog
+* Thu Aug 13 2020 Christian Kellner <ckellner@redhat.com> - 18-3
+- Add patch to allow nnp and nosuid domain transitions
+  https://github.com/osbuild/osbuild/pull/495
+
 * Fri Jun 26 2020 Christian Kellner <ckellner@redhat.com> - 18-2
 - Add patch to not pass floats to curl in the files source
   https://github.com/osbuild/osbuild/pull/459
