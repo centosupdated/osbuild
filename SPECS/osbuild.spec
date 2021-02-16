@@ -1,7 +1,7 @@
 %global         forgeurl https://github.com/osbuild/osbuild
 %global         selinuxtype targeted
 
-Version:        24
+Version:        25
 
 %forgemeta
 
@@ -190,6 +190,12 @@ fi
 
 
 %changelog
+* Fri Feb 12 2021 Christian Kellner <ckellner@redhat.com> - 25-1
+- Upstream 25 release
+- First tech preview of the new manifest format. Includes
+  various new stages and inputs to be able to build ostree
+  commits contained in a oci archive.
+
 * Thu Jan 28 2021 Christian Kellner <ckellner@redhat.com> - 24-1
 - Upstream 24 release
 - Include new `Input` modules.
