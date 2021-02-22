@@ -1,7 +1,7 @@
 %global         forgeurl https://github.com/osbuild/osbuild
 %global         selinuxtype targeted
 
-Version:        25
+Version:        26
 
 %forgemeta
 
@@ -190,6 +190,10 @@ fi
 
 
 %changelog
+* Fri Feb 19 2021 Christian Kellner <ckellner@redhat.com> - 26-1
+- Upstream release 26
+- Includes the necessary stages to build boot isos.
+
 * Fri Feb 12 2021 Christian Kellner <ckellner@redhat.com> - 25-1
 - Upstream 25 release
 - First tech preview of the new manifest format. Includes
