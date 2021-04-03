@@ -1,7 +1,7 @@
 %global         forgeurl https://github.com/osbuild/osbuild
 %global         selinuxtype targeted
 
-Version:        27
+Version:        27.1
 
 %forgemeta
 
@@ -190,6 +190,10 @@ fi
 
 
 %changelog
+* Thu Apr 1 2021 Achilleas Koutsou <akoutsou@redhat.com> - 27.1-1
+- Upstream release 27.1
+- Bug fixes related to OCI archive generation.
+
 * Tue Mar 16 2021 Christian Kellner <ckellner@redhat.com> - 27-1
 - Upstream release 27
 - Various bug fixes related to the new container and installer
