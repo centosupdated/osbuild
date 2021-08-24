@@ -1,7 +1,7 @@
 %global         forgeurl https://github.com/osbuild/osbuild
 %global         selinuxtype targeted
 
-Version:        30
+Version:        31
 
 %forgemeta
 
@@ -206,6 +206,9 @@ fi
 %{_bindir}/osbuild-mpp
 
 %changelog
+* Mon Aug 23 2021 Tom Gundersen <teg@jklm.no> - 31-1
+- Upstream release 31
+
 * Fri Jul 23 2021 Christian Kellner <christian@kellner.me> - 30-1
 - Upstream release 30
 - Ship osbuild-mpp in new tools sub-package.
