@@ -9,12 +9,18 @@ Version:        35
 %global         pkgdir %{_prefix}/lib/%{pypi_name}
 
 Name:           %{pypi_name}
-Release:        1%{?dist}
+Release:        2%{?dist}
 License:        ASL 2.0
 
 URL:            %{forgeurl}
 
 Source0:        %{forgesource}
+
+# https://github.com/osbuild/osbuild/pull/806
+Patch0:         ostree-bootloader-backend.patch
+# https://github.com/osbuild/osbuild/pull/795
+Patch1:         rhsm-none-check.patch
+
 BuildArch:      noarch
 Summary:        A build system for OS images
 
@@ -100,6 +106,8 @@ manifests and osbuild.
 
 %prep
 %forgesetup
+%patch0 -p1
+%patch1 -p1
 
 %build
 %py3_build
@@ -206,6 +214,12 @@ fi
 %{_bindir}/osbuild-mpp
 
 %changelog
+* Tue Sep 14 2021 Christian Kellner <gicmo@redhat.com> - 35-2
+- Include patch for ostree.config stage to support the selection of
+  the bootloader backend.
+- Include patch to fix a potential crash in the detection of rhsm
+  secrets when 'redhat.repo' is missing.
+
 * Sun Aug 29 2021 Tom Gundersen <teg@jklm.no> - 35-1
 - Upstream release 35
 
