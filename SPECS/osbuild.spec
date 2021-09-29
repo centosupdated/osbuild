@@ -9,7 +9,7 @@ Version:        35
 %global         pkgdir %{_prefix}/lib/%{pypi_name}
 
 Name:           %{pypi_name}
-Release:        2%{?dist}
+Release:        3%{?dist}
 License:        ASL 2.0
 
 URL:            %{forgeurl}
@@ -20,6 +20,8 @@ Source0:        %{forgesource}
 Patch0:         ostree-bootloader-backend.patch
 # https://github.com/osbuild/osbuild/pull/795
 Patch1:         rhsm-none-check.patch
+# https://github.com/osbuild/osbuild/pull/819
+Patch2:         qemu-fix-compat-option.patch
 
 BuildArch:      noarch
 Summary:        A build system for OS images
@@ -108,6 +110,7 @@ manifests and osbuild.
 %forgesetup
 %patch0 -p1
 %patch1 -p1
+%patch2 -p1
 
 %build
 %py3_build
@@ -214,6 +217,10 @@ fi
 %{_bindir}/osbuild-mpp
 
 %changelog
+* Fri Sep 24 2021 Ondřej Budai <obudai@redhat.com> - 35-3
+- Include patch for qemu stage to fix the compat option that was
+  just ignored before.
+
 * Tue Sep 14 2021 Christian Kellner <gicmo@redhat.com> - 35-2
 - Include patch for ostree.config stage to support the selection of
   the bootloader backend.
