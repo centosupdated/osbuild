@@ -1,7 +1,7 @@
 %global         forgeurl https://github.com/osbuild/osbuild
 %global         selinuxtype targeted
 
-Version:        35
+Version:        39
 
 %forgemeta
 
@@ -9,20 +9,12 @@ Version:        35
 %global         pkgdir %{_prefix}/lib/%{pypi_name}
 
 Name:           %{pypi_name}
-Release:        3%{?dist}
+Release:        1%{?dist}
 License:        ASL 2.0
 
 URL:            %{forgeurl}
 
 Source0:        %{forgesource}
-
-# https://github.com/osbuild/osbuild/pull/806
-Patch0:         ostree-bootloader-backend.patch
-# https://github.com/osbuild/osbuild/pull/795
-Patch1:         rhsm-none-check.patch
-# https://github.com/osbuild/osbuild/pull/819
-Patch2:         qemu-fix-compat-option.patch
-
 BuildArch:      noarch
 Summary:        A build system for OS images
 
@@ -108,9 +100,6 @@ manifests and osbuild.
 
 %prep
 %forgesetup
-%patch0 -p1
-%patch1 -p1
-%patch2 -p1
 
 %build
 %py3_build
@@ -216,16 +205,10 @@ fi
 %files tools
 %{_bindir}/osbuild-mpp
 
-%changelog
-* Fri Sep 24 2021 Ondřej Budai <obudai@redhat.com> - 35-3
-- Include patch for qemu stage to fix the compat option that was
-  just ignored before.
 
-* Tue Sep 14 2021 Christian Kellner <gicmo@redhat.com> - 35-2
-- Include patch for ostree.config stage to support the selection of
-  the bootloader backend.
-- Include patch to fix a potential crash in the detection of rhsm
-  secrets when 'redhat.repo' is missing.
+%changelog
+* Fri Oct 15 2021 Achilleas Koutsou <achilleas@redhat.com> - 39-1
+- New upstream release
 
 * Sun Aug 29 2021 Tom Gundersen <teg@jklm.no> - 35-1
 - Upstream release 35
