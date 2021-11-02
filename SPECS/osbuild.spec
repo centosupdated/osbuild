@@ -1,7 +1,7 @@
 %global         forgeurl https://github.com/osbuild/osbuild
 %global         selinuxtype targeted
 
-Version:        27.2
+Version:        27.3
 
 %forgemeta
 
@@ -9,12 +9,13 @@ Version:        27.2
 %global         pkgdir %{_prefix}/lib/%{pypi_name}
 
 Name:           %{pypi_name}
-Release:        1%{?dist}
+Release:        2%{?dist}
 License:        ASL 2.0
 
 URL:            %{forgeurl}
 
 Source0:        %{forgesource}
+Patch0:         0001-util-rhsm-Check-if-repositories-is-None-before-itera.patch
 BuildArch:      noarch
 Summary:        A build system for OS images
 
@@ -56,9 +57,7 @@ Requires:       (%{name}-selinux if selinux-policy-%{selinuxtype})
 # /usr/bin/python3 is present so stages and assemblers can be run.
 %global __brp_mangle_shebangs_exclude_from ^%{pkgdir}/(assemblers|runners|stages)/.*$
 
-
 %{?python_enable_dependency_generator}
-
 
 %description
 A build system for OS images
@@ -94,6 +93,7 @@ containers it uses to build OS artifacts.
 
 %prep
 %forgesetup
+%patch0 -p1
 
 %build
 %py3_build
@@ -190,6 +190,14 @@ fi
 
 
 %changelog
+* Tue Sep 07 2021 Martin Sehnoutka <msehnout@redhat.com> - 27.3-2
+- Patch a bug in the RHSM util module
+
+* Tue Aug 24 2021 Martin Sehnoutka <msehnout@redhat.com> - 27.3-1
+- Upstream release 27.3
+- New algorithm for getting RHSM secrets from the host system
+  which supports multiple entitlements at the same time.
+
 * Thu Apr  8 2021 Christian Kellner <ckellner@redhat.com> - 27.2-1
 - Upstream release 27.2.
 - Support for explicitly selecting the qcow2 version.
