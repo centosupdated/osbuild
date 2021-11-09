@@ -1,7 +1,7 @@
 %global         forgeurl https://github.com/osbuild/osbuild
 %global         selinuxtype targeted
 
-Version:        27.3
+Version:        35
 
 %forgemeta
 
@@ -9,13 +9,20 @@ Version:        27.3
 %global         pkgdir %{_prefix}/lib/%{pypi_name}
 
 Name:           %{pypi_name}
-Release:        2%{?dist}
+Release:        3%{?dist}
 License:        ASL 2.0
 
 URL:            %{forgeurl}
 
 Source0:        %{forgesource}
-Patch0:         0001-util-rhsm-Check-if-repositories-is-None-before-itera.patch
+
+# https://github.com/osbuild/osbuild/pull/806
+Patch0:         ostree-bootloader-backend.patch
+# https://github.com/osbuild/osbuild/pull/795
+Patch1:         rhsm-none-check.patch
+# https://github.com/osbuild/osbuild/pull/819
+Patch2:         qemu-fix-compat-option.patch
+
 BuildArch:      noarch
 Summary:        A build system for OS images
 
@@ -91,9 +98,19 @@ Contains the necessary SELinux policies that allows
 osbuild to use labels unknown to the host inside the
 containers it uses to build OS artifacts.
 
+%package        tools
+Summary:        Extra tools and utilities
+Requires:       %{name} = %{version}-%{release}
+
+%description    tools
+Contains additional tools and utilities for development of
+manifests and osbuild.
+
 %prep
 %forgesetup
 %patch0 -p1
+%patch1 -p1
+%patch2 -p1
 
 %build
 %py3_build
@@ -121,15 +138,21 @@ install -p -m 0755 $(find runners -type f -or -type l) %{buildroot}%{pkgdir}/run
 mkdir -p %{buildroot}%{pkgdir}/sources
 install -p -m 0755 $(find sources -type f) %{buildroot}%{pkgdir}/sources
 
+mkdir -p %{buildroot}%{pkgdir}/devices
+install -p -m 0755 $(find devices -type f) %{buildroot}%{pkgdir}/devices
+
 mkdir -p %{buildroot}%{pkgdir}/inputs
 install -p -m 0755 $(find inputs -type f) %{buildroot}%{pkgdir}/inputs
+
+mkdir -p %{buildroot}%{pkgdir}/mounts
+install -p -m 0755 $(find mounts -type f) %{buildroot}%{pkgdir}/mounts
 
 # mount point for bind mounting the osbuild library
 mkdir -p %{buildroot}%{pkgdir}/osbuild
 
 # schemata
 mkdir -p %{buildroot}%{_datadir}/osbuild/schemas
-install -p -m 0755 $(find schemas/*.json) %{buildroot}%{_datadir}/osbuild/schemas
+install -p -m 0644 $(find schemas/*.json) %{buildroot}%{_datadir}/osbuild/schemas
 ln -s %{_datadir}/osbuild/schemas %{buildroot}%{pkgdir}/schemas
 
 # documentation
@@ -139,8 +162,8 @@ install -p -m 0644 -t %{buildroot}%{_mandir}/man1/ docs/*.1
 install -p -m 0644 -t %{buildroot}%{_mandir}/man5/ docs/*.5
 
 # SELinux
-install -D -m 644 -t %{buildroot}%{_datadir}/selinux/packages/%{selinuxtype} %{name}.pp.bz2
-install -D -m 644 -t %{buildroot}%{_mandir}/man8 selinux/%{name}_selinux.8
+install -D -m 0644 -t %{buildroot}%{_datadir}/selinux/packages/%{selinuxtype} %{name}.pp.bz2
+install -D -m 0644 -t %{buildroot}%{_mandir}/man8 selinux/%{name}_selinux.8
 
 %check
 exit 0
@@ -155,9 +178,10 @@ exit 0
 %{_datadir}/osbuild/schemas
 %{pkgdir}
 # the following files are in the ostree sub-package
-%exclude %{pkgdir}/assemblers/org.osbuild.ostree.commit
-%exclude %{pkgdir}/sources/org.osbuild.ostree
-%exclude %{pkgdir}/stages/org.osbuild.ostree
+%exclude %{pkgdir}/assemblers/org.osbuild.ostree*
+%exclude %{pkgdir}/inputs/org.osbuild.ostree*
+%exclude %{pkgdir}/sources/org.osbuild.ostree*
+%exclude %{pkgdir}/stages/org.osbuild.ostree*
 %exclude %{pkgdir}/stages/org.osbuild.rpm-ostree
 
 %files -n       python3-%{pypi_name}
@@ -167,9 +191,10 @@ exit 0
 %{python3_sitelib}/%{pypi_name}/
 
 %files ostree
-%{pkgdir}/assemblers/org.osbuild.ostree.commit
-%{pkgdir}/sources/org.osbuild.ostree
-%{pkgdir}/stages/org.osbuild.ostree
+%{pkgdir}/assemblers/org.osbuild.ostree*
+%{pkgdir}/inputs/org.osbuild.ostree*
+%{pkgdir}/sources/org.osbuild.ostree*
+%{pkgdir}/stages/org.osbuild.ostree*
 %{pkgdir}/stages/org.osbuild.rpm-ostree
 
 %files selinux
@@ -188,28 +213,43 @@ fi
 %posttrans selinux
 %selinux_relabel_post -s %{selinuxtype}
 
+%files tools
+%{_bindir}/osbuild-mpp
 
 %changelog
-* Tue Sep 07 2021 Martin Sehnoutka <msehnout@redhat.com> - 27.3-2
-- Patch a bug in the RHSM util module
+* Fri Sep 24 2021 Ondřej Budai <obudai@redhat.com> - 35-3
+- Include patch for qemu stage to fix the compat option that was
+  just ignored before.
 
-* Tue Aug 24 2021 Martin Sehnoutka <msehnout@redhat.com> - 27.3-1
-- Upstream release 27.3
-- New algorithm for getting RHSM secrets from the host system
-  which supports multiple entitlements at the same time.
+* Tue Sep 14 2021 Christian Kellner <gicmo@redhat.com> - 35-2
+- Include patch for ostree.config stage to support the selection of
+  the bootloader backend.
+- Include patch to fix a potential crash in the detection of rhsm
+  secrets when 'redhat.repo' is missing.
 
-* Thu Apr  8 2021 Christian Kellner <ckellner@redhat.com> - 27.2-1
-- Upstream release 27.2.
-- Support for explicitly selecting the qcow2 version.
+* Sun Aug 29 2021 Tom Gundersen <teg@jklm.no> - 35-1
+- Upstream release 35
 
-* Thu Apr 1 2021 Achilleas Koutsou <akoutsou@redhat.com> - 27.1-1
-- Upstream release 27.1
-- Bug fixes related to OCI archive generation.
+* Sun Aug 29 2021 Tom Gundersen <teg@jklm.no> - 34-1
+- Upstream release 34
 
-* Tue Mar 16 2021 Christian Kellner <ckellner@redhat.com> - 27-1
-- Upstream release 27
-- Various bug fixes related to the new container and installer
-  stages introdcued in version 25 and 26.
+* Wed Aug 25 2021 Tom Gundersen <teg@jklm.no> - 33-1
+- Upstream release 33
+
+* Tue Aug 24 2021 Tom Gundersen <teg@jklm.no> - 32-1
+- Upstream release 32
+
+* Mon Aug 23 2021 Tom Gundersen <teg@jklm.no> - 31-1
+- Upstream release 31
+
+* Fri Jul 23 2021 Christian Kellner <christian@kellner.me> - 30-1
+- Upstream release 30
+- Ship osbuild-mpp in new tools sub-package.
+- Remove executable bit from schemata files.
+
+* Tue Apr 27 2021 Achilleas Koutsou <achilleas@redhat.com> - 28-1
+- Upstream release 28
+- Includes fixes and feature additions for multiple stages.
 
 * Fri Feb 19 2021 Christian Kellner <ckellner@redhat.com> - 26-1
 - Upstream release 26

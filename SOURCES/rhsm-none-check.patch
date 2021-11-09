@@ -1,7 +1,7 @@
-From 815bc8d1bf8f0811d7583ffeebfad463cb481354 Mon Sep 17 00:00:00 2001
+From e1311c029501fac714e42c63e6f75ab5ea608924 Mon Sep 17 00:00:00 2001
 From: Sanne Raymaekers <sanne.raymaekers@gmail.com>
 Date: Fri, 3 Sep 2021 19:27:10 +0200
-Subject: [PATCH] util/rhsm: Check if repositories is None before iterating
+Subject: [PATCH 1/2] util/rhsm: Check if repositories is None before iterating
 
 When `get_fallback_rhsm_secrets` was used, `Subscriptions.repositories`
 was None, and `get_secrets` never returned the fallback secrets.
@@ -39,5 +39,5 @@ index 21a2d50..3ab1729 100644
          # In case there is no matching URL, try the fallback
          if self.secrets:
 -- 
-2.21.1 (Apple Git-122.3)
+2.31.1
 
