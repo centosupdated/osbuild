@@ -1,7 +1,7 @@
 %global         forgeurl https://github.com/osbuild/osbuild
 %global         selinuxtype targeted
 
-Version:        42
+Version:        43
 
 %forgemeta
 
@@ -96,6 +96,7 @@ containers it uses to build OS artifacts.
 %package        tools
 Summary:        Extra tools and utilities
 Requires:       %{name} = %{version}-%{release}
+Requires:       python3-pyyaml
 
 %description    tools
 Contains additional tools and utilities for development of
@@ -210,6 +211,9 @@ fi
 
 
 %changelog
+* Wed Dec 01 2021 Achilleas Koutsou <achilleas@redhat.com> - 43-1
+- New upstream release
+
 * Mon Nov 29 2021 Ondřej Budai <ondrej@budai.cz> - 42-1
 - New upstream release
 
