@@ -1,7 +1,7 @@
 %global         forgeurl https://github.com/osbuild/osbuild
 %global         selinuxtype targeted
 
-Version:        35
+Version:        42
 
 %forgemeta
 
@@ -9,16 +9,12 @@ Version:        35
 %global         pkgdir %{_prefix}/lib/%{pypi_name}
 
 Name:           %{pypi_name}
-Release:        2%{?dist}
+Release:        1%{?dist}
 License:        ASL 2.0
 
 URL:            %{forgeurl}
 
 Source0:        %{forgesource}
-
-# https://github.com/osbuild/osbuild/pull/795
-Patch1:         rhsm-none-check.patch
-
 BuildArch:      noarch
 Summary:        A build system for OS images
 
@@ -104,7 +100,6 @@ manifests and osbuild.
 
 %prep
 %forgesetup
-%patch1 -p1
 
 %build
 %py3_build
@@ -180,7 +175,7 @@ exit 0
 
 %files -n       python3-%{pypi_name}
 %license LICENSE
-%doc README.md NEWS.md
+%doc README.md
 %{python3_sitelib}/%{pypi_name}-*.egg-info/
 %{python3_sitelib}/%{pypi_name}/
 
@@ -212,9 +207,11 @@ fi
 
 
 %changelog
-* Tue Sep 14 2021 Christian Kellner <gicmo@redhat.com> - 35-2
-- Include patch to fix a potential crash in the detection of rhsm
-  secrets when 'redhat.repo' is missing.
+* Wed Nov 17 2021 'Gianluca Zuccarelli' <'<gzuccare@redhat.com>'> - 42-1
+- New upstream release
+
+* Thu Oct 07 2021 Simon Steinbeiß <simon.steinbeiss@redhat.com> - 39-1
+- New upstream release
 
 * Sun Aug 29 2021 Tom Gundersen <tgunders@redhat.com> - 35-1
 - Upstream release 35
