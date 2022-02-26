@@ -1,7 +1,7 @@
 %global         forgeurl https://github.com/osbuild/osbuild
 %global         selinuxtype targeted
 
-Version:        46
+Version:        49
 
 %forgemeta
 
@@ -248,6 +248,15 @@ fi
 
 
 %changelog
+* Wed Feb 23 2022 Simon Steinbeiss <simon.steinbeiss@redhat.com> - 49-1
+- New upstream release
+
+* Thu Feb 17 2022 Chloe Kaubisch <chloe.kaubisch@gmail.com> - 48-1
+- New upstream release
+
+* Thu Feb 03 2022 Jacob Kozol <jacobdkozol@gmail.com> - 47-1
+- New upstream release
+
 * Wed Jan 19 2022 Simon Steinbeiss <simon.steinbeiss@redhat.com> - 46-1
 - New upstream release
 
