@@ -1,7 +1,7 @@
 %global         forgeurl https://github.com/osbuild/osbuild
 %global         selinuxtype targeted
 
-Version:        50
+Version:        53
 
 %forgemeta
 
@@ -9,7 +9,7 @@ Version:        50
 %global         pkgdir %{_prefix}/lib/%{pypi_name}
 
 Name:           %{pypi_name}
-Release:        1%{?dist}
+Release:        2%{?dist}
 License:        ASL 2.0
 
 URL:            %{forgeurl}
@@ -248,6 +248,12 @@ fi
 
 
 %changelog
+* Thu Mar 24 2022 Ondřej Budai <ondrej@budai.cz> - 53-2
+- Bump release field in order to resolve conflict with 8.7's version of osbuild
+
+* Thu Mar 24 2022 imagebuilder-bot <imagebuilder-bots+imagebuilder-bot@redhat.com> - 53-1
+- New upstream release
+
 * Sun Feb 27 2022 Simon Steinbeiss <simon.steinbeiss@redhat.com> - 50-1
 - New upstream release
 
