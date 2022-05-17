@@ -1,7 +1,7 @@
 %global         forgeurl https://github.com/osbuild/osbuild
 %global         selinuxtype targeted
 
-Version:        53
+Version:        53.1
 
 %forgemeta
 
@@ -248,6 +248,9 @@ fi
 
 
 %changelog
+* Thu Apr 28 2022 Ondřej Budai <ondrej@budai.cz> - 53.1-1
+- New upstream release
+
 * Thu Mar 24 2022 imagebuilder-bot <imagebuilder-bots+imagebuilder-bot@redhat.com> - 53-1
 - New upstream release
 
