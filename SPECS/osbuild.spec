@@ -1,7 +1,7 @@
 %global         forgeurl https://github.com/osbuild/osbuild
 %global         selinuxtype targeted
 
-Version:        73
+Version:        75
 
 %forgemeta
 
@@ -17,9 +17,6 @@ URL:            %{forgeurl}
 Source0:        %{forgesource}
 BuildArch:      noarch
 Summary:        A build system for OS images
-
-# https://github.com/osbuild/osbuild/pull/1196
-Patch0:         0001-test-fscache-drop-PathLike-annotation.patch
 
 BuildRequires:  make
 BuildRequires:  python3-devel
@@ -123,7 +120,7 @@ Contains additional tools and utilities for development of
 manifests and osbuild.
 
 %prep
-%forgeautosetup -p1
+%forgesetup
 
 %build
 %py3_build
@@ -254,6 +251,9 @@ fi
 
 
 %changelog
+* Wed Jan 04 2023 imagebuilder-bot <imagebuilder-bots+imagebuilder-bot@redhat.com> - 75-1
+- New upstream release
+
 * Wed Dec 07 2022 imagebuilder-bot <imagebuilder-bots+imagebuilder-bot@redhat.com> - 73-1
 - New upstream release
 
