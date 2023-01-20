@@ -1,7 +1,7 @@
 %global         forgeurl https://github.com/osbuild/osbuild
 %global         selinuxtype targeted
 
-Version:        75
+Version:        76
 
 %forgemeta
 
@@ -10,7 +10,7 @@ Version:        75
 
 Name:           %{pypi_name}
 Release:        1%{?dist}
-License:        ASL 2.0
+License:        Apache-2.0
 
 URL:            %{forgeurl}
 
@@ -251,6 +251,9 @@ fi
 
 
 %changelog
+* Thu Jan 19 2023 imagebuilder-bot <imagebuilder-bots+imagebuilder-bot@redhat.com> - 76-1
+- New upstream release
+
 * Wed Jan 04 2023 imagebuilder-bot <imagebuilder-bots+imagebuilder-bot@redhat.com> - 75-1
 - New upstream release
 
